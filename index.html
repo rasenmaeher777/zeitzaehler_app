@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zugtimer</title>
+<meta name="description" content="Countdown pro Spielzug für Gesellschaftsspiele">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zugtimer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="alarm-glow" aria-hidden="true"></div>
+
+<main>
+  <section class="top">
+    <span class="ring" aria-hidden="true"></span>
+    <span class="ring ring-2" aria-hidden="true"></span>
+    <div id="display" class="display" role="timer" aria-label="20 Sekunden"></div>
+  </section>
+  <section class="bottom">
+    <button id="buzzer" class="buzzer" type="button"><span id="buzzerText">Los</span></button>
+  </section>
+</main>
+
+<button id="openSettings" class="corner left" type="button" aria-label="Einstellungen">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>
+</button>
+<button id="pause" class="corner right" type="button" aria-label="Pause" disabled>
+  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg>
+  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+</button>
+
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <div class="sheet">
+    <header>
+      <h1 id="settingsTitle">Einstellungen</h1>
+      <button id="closeSettings" class="done" type="button">Fertig</button>
+    </header>
+
+    <div class="field">
+      <label for="seconds">Sekunden pro Zug</label>
+      <div class="stepper">
+        <button id="minus" type="button" aria-label="5 Sekunden weniger">−</button>
+        <input id="seconds" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off">
+        <button id="plus" type="button" aria-label="5 Sekunden mehr">+</button>
+      </div>
+      <p id="hint" class="hint"></p>
+    </div>
+
+    <dl>
+      <div><dt>Gesamtzeit</dt><dd id="total">0:00</dd></div>
+      <div><dt>Züge</dt><dd id="turns">0</dd></div>
+    </dl>
+
+    <button id="stop" class="stop" type="button">Runde stoppen</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
